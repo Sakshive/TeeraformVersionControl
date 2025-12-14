@@ -13,3 +13,8 @@ resource "azurerm_storage_account" "storageAccount" {
     azurerm_resource_group.appgrp2
   ]
 }
+resource "azurerm_storage_container" "scripts" {
+  for_each = toset([ "data", "scripts", "logs" ])
+  name                  = each.key
+  storage_account_name  = azurerm_storage_account.storageAccount.name
+  }
